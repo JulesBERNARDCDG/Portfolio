@@ -1,0 +1,69 @@
+/* =========================================================
+   Demande de CV (section Contact)
+   ========================================================= */
+
+.cv-box {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg);
+  max-width: 700px; margin: var(--space-xxl) auto 0; padding: var(--space-xl);
+  border-radius: 21px; background: var(--primary-base); color: var(--white);
+  background-image: radial-gradient(circle at 100% 0, rgb(242 153 47 / .25), transparent 55%);
+}
+.cv-box h3 { margin: 0 0 var(--space-xs); font-size: var(--fs-base); color: var(--accent-base); }
+.cv-box h3, .cv-box p, #cv-modal h3, .cv-intro { text-align: left; }
+.cv-box p { margin: 0; max-width: 34ch; line-height: 1.5; font-size: var(--fs-reg); }
+
+/* Boutons */
+.cv-btn {
+  display: inline-block; padding: 14px var(--space-xl); border: 0; border-radius: var(--btn-rad);
+  background: var(--accent-base); color: var(--primary-base);
+  font: inherit; font-size: var(--fs-reg); font-weight: 700; text-align: center; text-decoration: none; cursor: pointer;
+  transition: background .2s ease, transform .15s ease;
+}
+.cv-btn:hover { background: var(--accent-hover); }
+.cv-btn:active { transform: scale(.97); }
+.cv-btn:disabled { opacity: .6; cursor: wait; }
+.cv-secondary { margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); border: 0; background: none; color: var(--primary-subdued); font: inherit; font-size: var(--fs-reg); text-decoration: underline; cursor: pointer; }
+
+/* Fenêtre */
+#cv-modal {
+  width: min(94vw, 520px); max-width: none; height: fit-content; max-height: 94dvh; padding: var(--space-xl);
+  border: 0; border-top: var(--space-sm) solid var(--accent-base); border-radius: 24px; overflow-y: auto;
+  background: var(--white); color: var(--primary-base); box-shadow: 0 24px 60px rgb(0 0 0 / .45);
+}
+#cv-modal[open] { animation: cvIn .25s ease-out; }
+#cv-modal::backdrop { background: rgb(8 16 28 / .7); backdrop-filter: blur(5px); }
+@keyframes cvIn { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+
+.cv-close { position: absolute; top: var(--space-md); right: var(--space-md); width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--off-white); color: var(--primary-base); font-size: .9rem; cursor: pointer; transition: background .2s ease; }
+.cv-close:hover, .cv-close:focus-visible { background: var(--accent-base); outline: none; }
+
+#cv-modal h3 { margin: 0 var(--space-xl) var(--space-xs) 0; font-size: var(--fs-base); color: var(--primary-base); }
+.cv-intro { margin: 0 0 var(--space-lg); line-height: 1.5; color: var(--primary-subdued); }
+
+/* Formulaire */
+#cv-form { display: grid; gap: var(--space-md); }
+#cv-form label { display: grid; gap: 6px; font-size: .85rem; font-weight: 700; }
+#cv-form input[type="text"], #cv-form input[type="email"] {
+  width: 100%; padding: 12px var(--space-md); border: 2px solid rgb(0 0 0 / .15); border-radius: 12px;
+  background: var(--white); color: var(--primary-base); font: inherit; font-size: 1rem; font-weight: 400;
+}
+#cv-form input:focus { border-color: var(--accent-base); outline: none; }
+.cv-row { display: grid; gap: var(--space-md); }
+#cv-form .cv-consent { display: flex; align-items: flex-start; gap: var(--space-sm); font-size: .8rem; font-weight: 400; line-height: 1.4; color: var(--primary-subdued); }
+#cv-form .cv-consent input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent-base); }
+#cv-form .cv-btn { margin-top: var(--space-xs); }
+#cv-status { margin: 0; min-height: 1.2em; font-size: .9rem; font-weight: 600; text-align: center; }
+#cv-status.erreur { color: #c0392b; }
+
+#cv-success { display: grid; justify-items: center; text-align: center; }
+#cv-success h3, #cv-success .cv-intro { margin-right: 0; text-align: center; }
+
+@media (min-width: 560px) { .cv-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 559px) {
+  .cv-box { padding: var(--space-lg); }
+  .cv-box .cv-btn { width: 100%; }
+  #cv-modal { width: calc(100vw - 16px); padding: var(--space-lg); }
+}
+
+/* L'attribut hidden doit rester prioritaire sur les display ci-dessus */
+#cv-form[hidden], #cv-success[hidden] { display: none; }

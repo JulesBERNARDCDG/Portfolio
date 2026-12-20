@@ -684,7 +684,7 @@
             </div>
         </section>
 
-        <section id="contact">
+    <section id="contact">
             <h2>Contactez-moi</h2>
             <form id="contact-form">
                 <input type="text" id="name" name="name" placeholder="Votre nom" required>
@@ -694,6 +694,58 @@
                 <button type="submit">Envoyer</button>
             </form>
             <div id="form-status"></div>
+
+            <div class="cv-box">
+                <div>
+                    <h3>Mon CV</h3>
+                    <p>Recruteur ou partenaire ? Je vous l'envoie en échange de quelques informations professionnelles.</p>
+                </div>
+                <button type="button" id="cv-open" class="cv-btn">Obtenir mon CV</button>
+            </div>
+
+            <dialog id="cv-modal" aria-labelledby="cv-titre">
+                <button type="button" id="cv-close" class="cv-close" aria-label="Fermer">✖</button>
+
+                <form id="cv-form" action="https://api.web3forms.com/submit" method="POST">
+                    <h3 id="cv-titre">Obtenir mon CV</h3>
+                    <p class="cv-intro">Merci de renseigner vos coordonnées professionnelles pour télécharger mon CV.</p>
+
+                    <input type="hidden" name="access_key" value="42b65bd4-e1dd-4ea3-b6f0-01239de0de55">
+                    <input type="hidden" name="from_name" value="Portfolio Jules BERNARD">
+                    <input type="hidden" name="subject" value="Demande de CV depuis le portfolio">
+                    <input type="hidden" name="name" value="">
+                    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+                    <div class="cv-row">
+                        <label>Prénom
+                            <input type="text" name="prenom" autocomplete="given-name" required>
+                        </label>
+                        <label>Nom
+                            <input type="text" name="nom" autocomplete="family-name" required>
+                        </label>
+                    </div>
+                    <label>Entreprise
+                        <input type="text" name="entreprise" autocomplete="organization" required>
+                    </label>
+                    <label>Adresse mail professionnelle
+                        <input type="email" name="email" autocomplete="email" placeholder="prenom.nom@entreprise.com" required>
+                    </label>
+                    <label class="cv-consent">
+                        <input type="checkbox" name="consentement" required>
+                        <span>J'accepte que ces informations soient utilisées pour que Jules BERNARD puisse me recontacter au sujet de ma demande.</span>
+                    </label>
+
+                    <button type="submit" class="cv-btn">Accéder au CV</button>
+                    <p id="cv-status" role="status" aria-live="polite"></p>
+                </form>
+
+                <div id="cv-success" hidden>
+                    <h3>Merci !</h3>
+                    <p class="cv-intro">Votre demande est bien enregistrée. Vous pouvez télécharger mon CV :</p>
+                    <a id="cv-download" class="cv-btn" href="css/assets/cv/CV_Jules_BERNARD.pdf" download="CV Jules BERNARD.pdf">Télécharger mon CV (PDF)</a>
+                    <button type="button" class="cv-secondary" id="cv-done">Fermer</button>
+                </div>
+            </dialog>
         </section>
     </main>
 
@@ -737,6 +789,54 @@
         document.querySelectorAll('.nav-menu a').forEach(a => a.addEventListener('click', fermerMenu));
         document.addEventListener('click', e => { if (!e.target.closest('.nav-menu, .logo-burger, #burger-toggle')) fermerMenu(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerMenu(); });
+
+        // --- Demande de CV : formulaire professionnel avant téléchargement ---
+        (() => {
+            const modale = document.getElementById('cv-modal');
+            const form = document.getElementById('cv-form');
+            const succes = document.getElementById('cv-success');
+            const statut = document.getElementById('cv-status');
+            const email = form.elements.email;
+            // Messageries grand public refusées (vérification côté navigateur uniquement)
+            const grandPublic = /^(gmail|googlemail|outlook|hotmail|live|msn|yahoo|ymail|icloud|me|proton|protonmail|pm|orange|wanadoo|free|sfr|laposte|gmx|aol|yandex|mail|zoho|bbox|neuf|numericable)\./;
+
+            const reinitialiser = () => { form.hidden = false; succes.hidden = true; statut.textContent = ''; statut.className = ''; };
+            document.getElementById('cv-open').addEventListener('click', () => { reinitialiser(); modale.showModal(); });
+            document.getElementById('cv-close').addEventListener('click', () => modale.close());
+            document.getElementById('cv-done').addEventListener('click', () => modale.close());
+            modale.addEventListener('click', e => { if (e.target === modale) modale.close(); });
+            email.addEventListener('input', () => email.setCustomValidity(''));
+
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                const domaine = email.value.split('@')[1]?.trim().toLowerCase() || '';
+                if (grandPublic.test(domaine)) {
+                    email.setCustomValidity("Merci d'indiquer votre adresse mail professionnelle.");
+                    email.reportValidity();
+                    return;
+                }
+                const bouton = form.querySelector('button[type="submit"]');
+                bouton.disabled = true;
+                statut.className = '';
+                statut.textContent = 'Envoi en cours…';
+                const donnees = new FormData(form);
+                donnees.set('name', `${form.elements.prenom.value} ${form.elements.nom.value}`.trim());
+                donnees.set('subject', `Demande de CV : ${form.elements.entreprise.value}`);
+                try {
+                    const reponse = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: donnees });
+                    const retour = await reponse.json();
+                    if (!reponse.ok || !retour.success) throw new Error(retour.message);
+                    form.hidden = true;
+                    succes.hidden = false;
+                    form.reset();
+                } catch (erreur) {
+                    statut.textContent = "L'envoi a échoué, merci de réessayer dans un instant.";
+                    statut.classList.add('erreur');
+                } finally {
+                    bouton.disabled = false;
+                }
+            });
+        })();
     </script>
     <script type="module" src="./script.js"></script>
 </body>
