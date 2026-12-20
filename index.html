@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="css/styles.css"> 
     <link rel="stylesheet" href="css/sections/responsive.css">
     <link rel="stylesheet" href="css/sections/experience-modal.css">
+    <link rel="stylesheet" href="css/sections/cv-request.css">
+    <link rel="stylesheet" href="css/sections/project-modal.css">
 </head>
 <body>
     <header class="header">    
@@ -61,7 +63,7 @@
                 <div class="about-intro">
                     <div class="about-text">
                     <p class="about-lead">
-                        Étudiant en Master CGAO (parcours SICG) à l'IGR-IAE Rennes <br>
+                        Étudiant en Master CGAO (parcours Systèmes d'Information) à l'IGR-IAE Rennes <br>
                         Alternant contrôleur de gestion chez Sanders <br>
                         Orienté finance, donnée et automatisation.        
                     </p>
@@ -101,9 +103,12 @@
                             <section class="exp-section">
                                 <h5>Missions réalisées</h5>
                                 <ul class="exp-missions">
-                            <li><a href="#projects" class="lien-projet-interne">Création d'un P&L Sanders sur Power BI ↗</a></li>
-                            <li>Production des reportings à destination du CODIR</li>
-                            <li>Participation active aux processus de clôture mensuelle</li>
+                                    <li><a href="#projects" class="lien-projet-interne" data-project-target="pnl-power-bi">Création d'un P&L Sanders sur Power BI ↗</a></li>
+                                    <li>Conception d’un pipeline ETL automatisé</li>
+                                    <li>Création d'envois automatisés de reportings BI4 aux responsables de chaque région</li>
+                                    <li>Analyse mensuelle des catégories Espèces : Ruminant, Cheval, Basse-cour, Petfood</li>
+                                    <li>Elaboration des supports de présentation financier pour le CODIR/COPIL</li>
+                                    <li>Participation aux processus de clôture mensuelle</li>
                                 </ul>
                             </section>
                             <section class="exp-section">
@@ -111,6 +116,7 @@
                                 <ul class="exp-tools">
                             <li>Power BI (DAX)</li>
                             <li>Excel (VBA / Power Query)</li>
+                            <li>BI4 (outil de reporting SAP)</li>
                             <li>Python</li>
                                 </ul>
                             </section>
@@ -120,7 +126,7 @@
                 <div class="bento-content">
                     <img src="css/assets/img/experiences/logo/agromousquetaires.png" class="bento-logo" alt="Logo cornille">
                     <h2><span>Contrôleur de Gestion</span></h2>
-                    <p>SAS Cornille - stage - 5 mois - 2025</p>
+                    <p>SAS Cornille - Stage - 5 mois - 2025</p>
                     <p>Clôture mensuelle - Création P&L par ligne de production - Reporting</p>
                     <button type="button" class="btn-project">En savoir plus</button>
                     <template>
@@ -129,7 +135,7 @@
                             <div class="exp-titles">
                                 <h3>Contrôleur de Gestion</h3>
                                 <h4>Agromousquetaires (SAS Cornille)</h4>
-                                <ul class="exp-meta"><li>SAS Cornille</li><li>stage</li><li>5 mois</li><li>2025</li></ul>
+                                <ul class="exp-meta"><li>SAS Cornille</li><li>Stage</li><li>5 mois</li><li>2025</li></ul>
                             </div>
                         </header>
                         <div class="exp-body">
@@ -155,7 +161,7 @@
                 <div class="bento-content">
                     <img src="css/assets/img/experiences/logo/pasquier.png" class="bento-logo" alt="Logo pasquier">
                     <h2><span>Chef de secteur</span></h2>
-                    <p>Brioche Pasquier - stage - 5 mois - 2024</p>
+                    <p>Brioche Pasquier - Stage - 5 mois - 2024</p>
                     <p>Négociation Mises en avant - Lancement innovations - Stratégie merchandising</p>
                     <button type="button" class="btn-project">En savoir plus</button>
                     <template>
@@ -164,7 +170,7 @@
                             <div class="exp-titles">
                                 <h3>Chef de secteur</h3>
                                 <h4>Brioche Pasquier</h4>
-                                <ul class="exp-meta"><li>Brioche Pasquier</li><li>stage</li><li>5 mois</li><li>2024</li></ul>
+                                <ul class="exp-meta"><li>Brioche Pasquier</li><li>Stage</li><li>5 mois</li><li>2024</li></ul>
                             </div>
                         </header>
                         <div class="exp-body">
@@ -206,7 +212,7 @@
                             <section class="exp-section">
                                 <h5>Missions réalisées</h5>
                                 <ul class="exp-missions">
-                            <li><a href="#projects" class="lien-projet-interne">Conception de l'identité visuelle de l'événement ↗</a></li>
+                            <li><a href="#projects" class="lien-projet-interne" data-project-target="regate-iut">Conception de l'identité visuelle de l'événement ↗</a></li>
                             <li>Création d'affiches publicitaires, flyers et bannières</li>
                             <li>Coordination de la communication sur les réseaux sociaux</li>
                                 </ul>
@@ -477,98 +483,136 @@
                     <button type="button" class="px-chip" data-filter="design" aria-pressed="false">Design <span></span></button>
                 </div>
                 <div class="px-grid">
-                <article class="px-card" data-category="bi powerbi powerquery" data-gain="120">
+                <article class="px-card" data-project-id="pnl-power-bi" data-category="bi powerbi powerquery" data-gain="120">
+
                     <div class="px-visual"><img src="css/assets/img/project/p&l_power_bi/p&l_snea.png" alt="Création d'un P&L sur Power BI"><span class="px-gain">120 h gagnées</span></div>
+
                     <div class="px-body">
+
                         <span class="px-cat">Business Intelligence</span>
+
                         <h3>Création d'un P&L sur Power BI</h3>
+
                         <p>Tableau de bord budgétaire pour 20 responsables de service.</p>
+
                         <ul class="px-tags"><li>Power BI</li><li>Power Query</li></ul>
+
                         <button type="button" class="px-open">Découvrir le projet →</button>
+
                     </div>
+
                     <template>
-                        <h2>Création d'un P&L sur Power BI</h2>
-                        <h4>Problème</h4>
-                        <p>Les responsables n'avaient pas d'outils pour visualiser rapidement leur budget</p>
-                        <h4>Solution</h4>
-                        <p>Développement d'un PowerBI automatisé afin que chaque responsable ait accès à ses données.</p>
-                        <h4>Outils &amp; Compétences mobilisés</h4>
-                        <ul>
-                            <li>Power Bi</li>
-                            <li>Power Query</li>
-                        </ul>
-                        <!-- <a class="px-link" href="" target="_blank" rel="noopener noreferrer">Ouvrir le livrable ↗</a> -->
-                         <!-- TEST Carousel -->
-                         <button type="button" class="px-link px-livrable-btn">Voir le livrable ↗</button>
+                        <header class="pj-head">
+                            <span class="pj-cat">Business Intelligence</span>
+                            <h2>Création d'un P&L sur Power BI</h2>
+                            <ul class="pj-meta"><li class="pj-gain">120 h gagnées</li></ul>
+                        </header>
+                        <div class="pj-body">
+                            <section class="pj-section pj-probleme">
+                                <h4>Problème</h4>
+                                <p>Les responsables n'avaient pas d'outils pour visualiser rapidement leur budget</p>
+                            </section>
+                            <section class="pj-section pj-solution">
+                                <h4>Solution</h4>
+                                <p>Développement d'un PowerBI automatisé afin que chaque responsable ait accès à ses données.</p>
+                            </section>
+                            <section class="pj-section">
+                                <h4>Outils &amp; compétences mobilisés</h4>
+                                <ul class="pj-tools">
+                                    <li>Power Bi</li>
+                                    <li>Power Query</li>
+                                </ul>
+                            </section>
+                            <button type="button" class="px-link px-livrable-btn">Voir le livrable ↗</button>
                             <div class="px-carousel" hidden>
-                                <button type="button" class="px-back">← Retour à la fiche</button>
-                                <div class="px-track">
-                                    <figure>
-                                        <img src="css/assets/img/project/p&l_power_bi/P&L_societe_a.png" alt="P&L : vue synthèse">
-                                        <figcaption>Vue synthèse : réel vs budget</figcaption>
-                                    </figure>
-                                    <figure>
-                                        <img src="css/assets/img/project/p&l_power_bi/P&L_mensuel_societe_a.png" alt="P&L : détail par mois">
-                                        <figcaption>Détail par mois</figcaption>
-                                    </figure>
-                                    <figure>
-                                        <img src="css/assets/img/project/p&l_power_bi/P&L_inverse.png" alt="P&L : analyse par Centre de coût">
-                                        <figcaption>Analyse des écarts</figcaption>
-                                    </figure>
-                                    <figure>
-                                        <img src="css/assets/img/project/p&l_power_bi/Export_P&L.png" alt="P&L : Export pour Excel et pour la préparation du Budget ou R2²">
-                                        <figcaption>Export pour Excel et pour la préparation du Budget ou R2</figcaption>
-                                    </figure>
-                                </div>
-                                <div class="px-carousel-bar">
-                                    <button type="button" class="px-nav" data-dir="-1" aria-label="Image précédente">←</button>
-                                    <span class="px-counter">1 / 3</span>
-                                    <button type="button" class="px-nav" data-dir="1" aria-label="Image suivante">→</button>
-                                </div>
+                            <button type="button" class="px-back">← Retour à la fiche</button>
+                            <div class="px-track">
+                            <figure>
+                            <img src="css/assets/img/project/p&l_power_bi/P&L_societe_a.png" alt="P&L : vue synthèse">
+                            <figcaption>Vue synthèse : réel vs budget</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="css/assets/img/project/p&l_power_bi/P&L_mensuel_societe_a.png" alt="P&L : détail par mois">
+                            <figcaption>Détail par mois</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="css/assets/img/project/p&l_power_bi/P&L_inverse.png" alt="P&L : analyse par Centre de coût">
+                            <figcaption>Analyse des écarts</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="css/assets/img/project/p&l_power_bi/Export_P&L.png" alt="P&L : Export pour Excel et pour la préparation du Budget ou R2²">
+                            <figcaption>Export pour Excel et pour la préparation du Budget ou R2</figcaption>
+                            </figure>
                             </div>
+                            <div class="px-carousel-bar">
+                            <button type="button" class="px-nav" data-dir="-1" aria-label="Image précédente">←</button>
+                            <span class="px-counter">1 / 4</span>
+                            <button type="button" class="px-nav" data-dir="1" aria-label="Image suivante">→</button>
+                            </div>
+                            </div>
+                        </div>
                     </template>
                 </article>
-                <article class="px-card" data-category="design photoshop illustrator" data-gain="0">
-                    <div class="px-visual"><img src="css/assets/img/project/regate_iut/iut_regate.png" alt="Création d'affiches pour une Régate" width="640" height="905" loading="lazy"></div>
-                    <div class="px-body">
-                        <span class="px-cat">Design</span>
-                        <h3>Création d'affiches pour une Régate</h3>
-                        <p>Affiches pour une course de voiliers réunissant plus de 20 IUT.</p>
-                        <ul class="px-tags"><li>Photoshop</li><li>Illustrator</li></ul>
-                        <button type="button" class="px-open">Découvrir le projet →</button>
-                    </div>
-                    <template>
-                                    <h2>Création d'affiches pour une Régate</h2>
-                                    <h4>Problème</h4>
-                                    <p>Trouver de l'inspiration après 20 ans d'existence du projet</p>
-                                    <h4>Solution</h4>
-                                    <p>Apprentissage du logiciel Illustrator afin de créer deux affiches originales jamais proposées.</p>
-                                    <h4>Outils &amp; Compétences mobilisés</h4>
-                                    <ul>
-                                        <li>Photoshop</li>
-                                        <li>Illustrator</li>
-                                    </ul>
-                                    <button type="button" class="px-link px-livrable-btn">Voir le livrable ↗</button>
+                <article class="px-card" data-project-id="regate-iut" data-category="design photoshop illustrator" data-gain="0">
 
-                                    <div class="px-carousel px-carousel--portrait" hidden>
-                                        <button type="button" class="px-back">← Retour à la fiche</button>
-                                        <div class="px-track">
-                                            <figure>
-                                                <img src="css/assets/img/project/regate_iut/iut_regate.png" alt="Affiche de la 20e Régate des IUT" width="1400" height="1980" loading="lazy">
-                                                <figcaption>Affiche de la 20e édition</figcaption>
-                                            </figure>
-                                            <figure>
-                                                <img src="css/assets/img/project/regate_iut/village_regate.png" alt="Affiche du Village des IUT" width="1400" height="1980" loading="lazy">
-                                                <figcaption>Affiche du Village des IUT</figcaption>
-                                            </figure>
-                                        </div>
-                                        <div class="px-carousel-bar">
-                                            <button type="button" class="px-nav" data-dir="-1" aria-label="Image précédente">←</button>
-                                            <span class="px-counter">1 / 2</span>
-                                            <button type="button" class="px-nav" data-dir="1" aria-label="Image suivante">→</button>
-                                        </div>
-                                    </div>
-                                </template>
+                    <div class="px-visual"><img src="css/assets/img/project/regate_iut/iut_regate.png" alt="Création d'affiches pour une Régate" width="640" height="905" loading="lazy"></div>
+
+                    <div class="px-body">
+
+                        <span class="px-cat">Design</span>
+
+                        <h3>Création d'affiches pour une Régate</h3>
+
+                        <p>Affiches pour une course de voiliers réunissant plus de 20 IUT.</p>
+
+                        <ul class="px-tags"><li>Photoshop</li><li>Illustrator</li></ul>
+
+                        <button type="button" class="px-open">Découvrir le projet →</button>
+
+                    </div>
+
+                    <template>
+                        <header class="pj-head">
+                            <span class="pj-cat">Design</span>
+                            <h2>Création d'affiches pour une Régate</h2>
+                        </header>
+                        <div class="pj-body">
+                            <section class="pj-section pj-probleme">
+                                <h4>Problème</h4>
+                                <p>Trouver de l'inspiration après 20 ans d'existence du projet</p>
+                            </section>
+                            <section class="pj-section pj-solution">
+                                <h4>Solution</h4>
+                                <p>Apprentissage du logiciel Illustrator afin de créer deux affiches originales jamais proposées.</p>
+                            </section>
+                            <section class="pj-section">
+                                <h4>Outils &amp; compétences mobilisés</h4>
+                                <ul class="pj-tools">
+                                    <li>Photoshop</li>
+                                    <li>Illustrator</li>
+                                </ul>
+                            </section>
+                            <button type="button" class="px-link px-livrable-btn">Voir le livrable ↗</button>
+                            <div class="px-carousel px-carousel--portrait" hidden>
+                            <button type="button" class="px-back">← Retour à la fiche</button>
+                            <div class="px-track">
+                            <figure>
+                            <img src="css/assets/img/project/regate_iut/iut_regate.png" alt="Affiche de la 20e Régate des IUT" width="1400" height="1980" loading="lazy">
+                            <figcaption>Affiche de la 20e édition</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="css/assets/img/project/regate_iut/village_regate.png" alt="Affiche du Village des IUT" width="1400" height="1980" loading="lazy">
+                            <figcaption>Affiche du Village des IUT</figcaption>
+                            </figure>
+                            </div>
+                            <div class="px-carousel-bar">
+                            <button type="button" class="px-nav" data-dir="-1" aria-label="Image précédente">←</button>
+                            <span class="px-counter">1 / 2</span>
+                            <button type="button" class="px-nav" data-dir="1" aria-label="Image suivante">→</button>
+                            </div>
+                            </div>
+                        </div>
+                    </template>
                 </article>
                 </div>
                 <p id="px-empty" hidden>Aucun projet ne correspond à cette recherche.</p>
@@ -772,7 +816,24 @@
         }
         brancherModale('.btn-project', 'modale-experience', 'detail-project', 'btn-fermer');
         document.getElementById('detail-project').addEventListener('click', e => {
-            if (e.target.closest('.lien-projet-interne')) document.getElementById('modale-experience').close();
+            const lien = e.target.closest('.lien-projet-interne');
+            if (!lien) return;
+
+            e.preventDefault();
+
+            const identifiantProjet = lien.dataset.projectTarget;
+            const carteProjet = document.querySelector(
+                `.px-card[data-project-id="${identifiantProjet}"]`
+            );
+
+            // Ferme la popup expérience, puis ouvre directement la fiche projet.
+            document.getElementById('modale-experience').close();
+
+            if (carteProjet) {
+                requestAnimationFrame(() => {
+                    carteProjet.querySelector('.px-open')?.click();
+                });
+            }
         });
 
         // Logo-burger : accessible au clavier, se referme après un clic sur un lien, en dehors du menu ou avec Échap
