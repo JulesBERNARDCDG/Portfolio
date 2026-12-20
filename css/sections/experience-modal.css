@@ -1,0 +1,101 @@
+/* =========================================================
+   Fiche d'expérience (fenêtre « En savoir plus »)
+   ========================================================= */
+
+#modale-experience {
+  width: min(94vw, 760px);
+  max-width: none;
+  height: fit-content;
+  max-height: 92dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--primary-base);
+  box-shadow: 0 24px 60px rgb(0 0 0 / .45);
+}
+#modale-experience[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  animation: expIn .28s ease-out;
+}
+#modale-experience::backdrop { background: rgb(8 16 28 / .7); backdrop-filter: blur(5px); }
+@keyframes expIn { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+
+/* Bouton de fermeture */
+#btn-fermer {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  display: grid; place-items: center;
+  width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgb(255 255 255 / .14); color: var(--white);
+  font-size: 1rem; line-height: 1; cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+#btn-fermer:hover, #btn-fermer:focus-visible { background: var(--accent-base); color: var(--primary-base); transform: rotate(90deg); outline: none; }
+
+#detail-project { display: block; width: 100%; overflow-y: auto; overscroll-behavior: contain; }
+
+/* --- En-tête --- */
+#detail-project .exp-head {
+  display: flex; align-items: center; gap: var(--space-lg);
+  padding: var(--space-xl) var(--space-xl) var(--space-lg);
+  border-bottom: var(--space-xs) solid var(--accent-base);
+  background: radial-gradient(circle at 100% 0, rgb(242 153 47 / .25), transparent 55%), var(--primary-base);
+  color: var(--white);
+}
+#detail-project .exp-logo {
+  flex: none; display: block; width: 92px; height: 92px; max-width: none; padding: 10px;
+  object-fit: contain; background: var(--white); border-radius: 18px; box-shadow: 0 6px 18px rgb(0 0 0 / .3);
+}
+#detail-project .exp-titles { min-width: 0; padding-right: var(--space-xl); }
+#detail-project .exp-titles h3 { margin: 0; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.2; color: var(--white); }
+#detail-project .exp-titles h4 { margin: var(--space-xs) 0 var(--space-md); font-size: 1.05rem; font-weight: 600; color: var(--accent-base); }
+#detail-project .exp-meta { display: flex; flex-wrap: wrap; gap: var(--space-sm); padding: 0; margin: 0; list-style: none; }
+#detail-project .exp-meta li { padding: 4px 12px; border: 1px solid rgb(255 255 255 / .28); border-radius: 999px; background: rgb(255 255 255 / .1); font-size: .85rem; line-height: 1.4; color: var(--white); }
+#detail-project .exp-meta li:last-child { border-color: transparent; background: var(--accent-base); color: var(--primary-base); font-weight: 700; }
+
+/* --- Corps --- */
+#detail-project .exp-body { display: grid; gap: var(--space-xl); padding: var(--space-xl); }
+#detail-project .exp-section { width: 100%; max-width: none; height: auto; margin: 0; }
+#detail-project .exp-section h5 {
+  display: flex; align-items: center; gap: var(--space-md);
+  margin: 0 0 var(--space-md);
+  font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-hover);
+}
+#detail-project .exp-section h5::after { content: ""; flex: 1; height: 1px; background: rgb(0 0 0 / .12); }
+
+#detail-project .exp-missions { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+#detail-project .exp-missions li {
+  position: relative; padding: 12px var(--space-md) 12px 48px;
+  border-radius: 14px; background: var(--off-white);
+  font-size: 1rem; line-height: 1.45;
+}
+#detail-project .exp-missions li::before {
+  content: "✓"; position: absolute; left: var(--space-md); top: 13px;
+  display: grid; place-items: center; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--accent-base); color: var(--primary-base);
+  font-size: .75rem; font-weight: 800;
+}
+#detail-project .exp-missions li:has(.lien-projet-interne) { background: var(--accent-light); }
+#detail-project .lien-projet-interne {
+  color: var(--primary-base); font-weight: 700;
+  text-decoration: underline; text-decoration-color: var(--accent-base); text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+#detail-project .lien-projet-interne:hover { color: var(--accent-hover); }
+
+#detail-project .exp-tools { display: flex; flex-wrap: wrap; gap: var(--space-sm); padding: 0; margin: 0; list-style: none; }
+#detail-project .exp-tools li { padding: 7px 14px; border-radius: 999px; background: var(--primary-base); color: var(--white); font-size: .9rem; font-weight: 600; line-height: 1.3; }
+
+/* --- Mobile --- */
+@media (max-width: 599px) {
+  #modale-experience { width: calc(100vw - 16px); max-height: 94dvh; border-radius: 22px; }
+  #btn-fermer { top: 10px; right: 10px; }
+  #detail-project .exp-head { flex-direction: column; align-items: flex-start; gap: var(--space-md); padding: var(--space-xl) var(--space-lg) var(--space-lg); }
+  #detail-project .exp-logo { width: 72px; height: 72px; }
+  #detail-project .exp-titles { padding-right: 0; }
+  #detail-project .exp-body { gap: var(--space-lg); padding: var(--space-lg); }
+}
