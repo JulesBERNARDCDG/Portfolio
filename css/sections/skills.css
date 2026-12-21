@@ -66,6 +66,15 @@
     transform-origin: left;
 }
 
+.skill-name {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 6px;
+    text-align: center;
+}
+
 /* Animation CSS */
 @keyframes fillBar {
     0% {

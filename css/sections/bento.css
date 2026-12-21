@@ -98,7 +98,7 @@
   /* --- GESTION DES CARTES > 8 (La Grille Implicite) --- */
   .bento-grid > :nth-child(n+9) {
     grid-area: auto; /* Annule le système de zones nommées */
-    grid-column: span 4; /* Sur PC, on décide qu'elles prennent toute la largeur par défaut */
+    grid-column: 1 / -1; /* toute la largeur, sans créer de colonnes */
     --bento-card-surface: var(--white);
   }
   
