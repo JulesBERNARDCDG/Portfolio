@@ -100,7 +100,6 @@
     grid-area: auto; /* Annule le système de zones nommées */
     grid-column: span 4; /* Sur PC, on décide qu'elles prennent toute la largeur par défaut */
     --bento-card-surface: var(--white);
-    border: 2px dashed var(--primary-subdued);
   }
   
   .bento-grid > * h2,
@@ -188,6 +187,10 @@
 
   .bento-grid p {
     font-size: var(--fs-base);
+  }
+
+  .bento-grid > :nth-child(n+9):nth-child(3n):last-child {
+    grid-column: 3 / span 2;
   }
 }
 
